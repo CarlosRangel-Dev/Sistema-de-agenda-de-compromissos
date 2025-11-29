@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="pt-BR" data-theme="light">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Sistema de gerenciamento de compromissos e tarefas"
+    />
+    <title>Agenda de Compromissos</title>
+    <!-- Google Fonts -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <!-- Font Awesome -->
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"
+    />
+    <!-- SweetAlert2 -->
+    <link
+      rel="stylesheet"
+      href="https://cdn.jsdelivr.net/npm/sweetalert2@11/dist/sweetalert2.min.css"
+    />
+    <!-- Estilos -->
+    <link rel="stylesheet" href="style.css" />
+    <link rel="stylesheet" href="theme.css" />
+    <!-- Favicon -->
+    <link
+      rel="icon"
+      type="image/png"
+      href="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAACAAAAAgCAYAAABzenr0AAAABmJLR0QA/wD/AP+gvaeTAAABXElEQVR4nO2WvUoDQRSFv71JjCgWQbCwEQRtLPwB2wQrC4u0/gELG0s7O/0B/gALCwsbCxGxEAsbC0EwYqEoKJjE3bG4M7Cb7GZ3E7CwDxzY3Zl7z9w7M3cW/vGPvx1hGJ4Ae8BwzNQh8BQEQT+O4wJwC1T+1wEA+8B5EAS9KIoqwA1Q+5PkAIZhWAKugVYURVXgCqj/LXKAURiGJ8BxFEV14BKo/klSgG4YhifAcRRFDeACqE8jKUA3DMMT4DiKogZwDlRnkRTgJgzDE+A4iqIGcAZUZpEU4DYMwxPgOIqiBnAKlOeRFKAXhuEJcBxFUQM4AcqLSApwF4bhCXAcRVEDOAFKi0gKcB+G4QlwHEVRAzgGSotICvAQhuEJcBxFUQM4AkqLSAowCMPwBDiOoqgBHAKlRSQFeAzD8AQ4jqKoARwAxUUkBZiEYXgCHEdR1AD2geIikgJMwzA8AY6jKGoAe0BxEUkBZmEYngDHURQ1gF2guIikAPMwDE+A4yiKGsAOUFxEUoBFGIYnwHEURQ1gGyguIinAMgzDE+A4iqIGsAUUF5EUYBWG4QlwHEVRA9gEiotICrAOw/AEOI6iqAFsAMVFJAV4CcPwBDiOoqgBrAPFRSQFeA3D8AQ4jqKoAawBxUUkBXgLw/AEOI6iqAGsAsVFJAV4D8PwBDiOoqgBrADFRSQF+AjD8AQ4jqKoAawAxUUkBfgEeQ1r7wDg5uYAAAAASUVORK5CYII="
+    />
+  </head>
+  <body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+      <div class="sidebar-header">
+        <h2><i class="fas fa-calendar-alt"></i> Agenda</h2>
+      </div>
+      <ul class="sidebar-menu">
+        <li class="active" data-view="dashboard">
+          <a href="#" aria-label="Dashboard">
+            <i class="fas fa-home"></i> <span>Dashboard</span>
+          </a>
+        </li>
+        <li data-view="calendario">
+          <a href="#" aria-label="Calendário">
+            <i class="far fa-calendar"></i> <span>Calendário</span>
+          </a>
+        </li>
+        <li class="divider"></li>
+        <li data-view="configuracoes">
+          <a href="#" aria-label="Configurações">
+            <i class="fas fa-cog"></i> <span>Configurações</span>
+          </a>
+        </li>
+      </ul>
+      <div class="sidebar-footer">
+        <div class="theme-selector">
+          <button
+            class="theme-selector-btn"
+            id="theme-toggle"
+            aria-label="Alterar tema"
+          >
+            <i class="fas fa-moon"></i>
+          </button>
+          <div class="theme-selector-menu" id="theme-menu">
+            <div class="theme-option active" data-theme="light">
+              <div class="theme-color" style="background: #f8f9fe"></div>
+              <span class="theme-name">Claro</span>
+            </div>
+            <div class="theme-option" data-theme="dark">
+              <div class="theme-color" style="background: #1a1a2e"></div>
+              <span class="theme-name">Escuro</span>
+            </div>
+          </div>
+        </div>
+        <p>v1.1.0</p>
+      </div>
+    </div>
+
+    <!-- Conteúdo Principal -->
+    <div class="main-content">
+      <!-- Cabeçalho -->
+      <header class="header">
+        <div class="header-left">
+          <button class="menu-toggle" aria-label="Alternar menu">
+            <i class="fas fa-bars"></i>
+          </button>
+          <h1 id="page-title">Dashboard</h1>
+        </div>
+        <div class="header-right">
+          <div class="notifications">
+            <button class="btn-icon" aria-label="Notificações">
+              <i class="far fa-bell"></i>
+              <span class="badge">3</span>
+            </button>
+          </div>
+          <div class="user-profile" id="user-menu-trigger">
+            <span class="user-name">Usuário</span>
+            <i class="fas fa-user-circle"></i>
+            <div class="user-menu" id="user-menu">
+              <div class="user-info">
+                <div class="user-avatar">
+                  <i class="fas fa-user"></i>
+                </div>
+                <div class="user-details">
+                  <h4>Usuário</h4>
+                  <p>usuario@exemplo.com</p>
+                </div>
+              </div>
+              <div class="user-menu-links">
+                <a href="#" class="user-menu-link">
+                  <i class="fas fa-user"></i> Meu Perfil
+                </a>
+                <a href="#" class="user-menu-link">
+                  <i class="fas fa-cog"></i> Configurações
+                </a>
+                <a href="#" class="user-menu-link">
+                  <i class="fas fa-sign-out-alt"></i> Sair
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Conteúdo -->
+      <div class="content">
+        <!-- Tela de Dashboard (inicialmente visível) -->
+        <div id="view-dashboard" class="view">
+          <div class="dashboard-header">
+            <h2>Seus Compromissos</h2>
+            <button id="btn-novo" class="btn btn-primary">
+              <i class="fas fa-plus"></i> Novo Compromisso
+            </button>
+          </div>
+
+          <div class="kanban-board">
+            <!-- Coluna de Agendados -->
+            <div class="kanban-column" data-status="agendado">
+              <div class="kanban-column-header">
+                <h3>Agendados</h3>
+                <span class="badge" id="count-agendado">0</span>
+              </div>
+              <div class="kanban-cards" id="agendado">
+                <!-- Cards serão inseridos aqui via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Coluna de Em Andamento -->
+            <div class="kanban-column" data-status="andamento">
+              <div class="kanban-column-header">
+                <h3>Em Andamento</h3>
+                <span class="badge" id="count-andamento">0</span>
+              </div>
+              <div class="kanban-cards" id="andamento">
+                <!-- Cards serão inseridos aqui via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Coluna de Finalizados -->
+            <div class="kanban-column" data-status="finalizado">
+              <div class="kanban-column-header">
+                <h3>Finalizados</h3>
+                <span class="badge" id="count-finalizado">0</span>
+              </div>
+              <div class="kanban-cards" id="finalizado">
+                <!-- Cards serão inseridos aqui via JavaScript -->
+              </div>
+            </div>
+
+            <!-- Coluna de Cancelados -->
+            <div class="kanban-column" data-status="cancelado">
+              <div class="kanban-column-header">
+                <h3>Cancelados</h3>
+                <span class="badge" id="count-cancelado">0</span>
+              </div>
+              <div class="kanban-cards" id="cancelado">
+                <!-- Cards serão inseridos aqui via JavaScript -->
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tela de Calendário (inicialmente oculta) -->
+        <div id="view-calendario" class="view" style="display: none">
+          <div class="card">
+            <h2><i class="far fa-calendar"></i> Calendário</h2>
+            <div class="calendar-layout">
+              <div class="calendar-container">
+                <div class="calendar-header">
+                  <button id="calendar-prev-month" class="btn-icon" aria-label="Mês anterior">
+                    <i class="fas fa-chevron-left"></i>
+                  </button>
+                  <h3 id="calendar-month-year"></h3>
+                  <button id="calendar-next-month" class="btn-icon" aria-label="Próximo mês">
+                    <i class="fas fa-chevron-right"></i>
+                  </button>
+                </div>
+                <div class="calendar-weekdays">
+                  <div class="weekday">Dom</div>
+                  <div class="weekday">Seg</div>
+                  <div class="weekday">Ter</div>
+                  <div class="weekday">Qua</div>
+                  <div class="weekday">Qui</div>
+                  <div class="weekday">Sex</div>
+                  <div class="weekday">Sab</div>
+                </div>
+                <div class="calendar-days" id="calendar-days">
+                  <!-- Dias serão inseridos aqui via JavaScript -->
+                </div>
+              </div>
+              <div class="calendar-compromissos">
+                <h3>Compromissos do Dia</h3>
+                <div id="calendar-day-compromissos" class="compromissos-list">
+                  <!-- Compromissos serão inseridos aqui -->
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Tela de Configurações (inicialmente oculta) -->
+        <div id="view-configuracoes" class="view" style="display: none">
+          <div class="card">
+            <h2><i class="fas fa-cog"></i> Configurações</h2>
+            <div class="settings-section">
+              <h3>Preferências</h3>
+              <div class="form-group">
+                <label>Tema</label>
+                <div class="theme-options">
+                  <button class="theme-option-btn active" data-theme="light">
+                    <i class="fas fa-sun"></i> Claro
+                  </button>
+                  <button class="theme-option-btn" data-theme="dark">
+                    <i class="fas fa-moon"></i> Escuro
+                  </button>
+                </div>
+              </div>
+              <div class="form-group">
+                <label for="notifications">Notificações</label>
+                <div class="form-check">
+                  <input
+                    type="checkbox"
+                    id="notifications"
+                    class="form-check-input"
+                    checked
+                  />
+                  <label for="notifications" class="form-check-label"
+                    >Ativar notificações</label
+                  >
+                </div>
+              </div>
+            </div>
+            <div class="settings-section">
+              <h3>Conta</h3>
+              <div class="form-group">
+                <label for="name">Nome</label>
+                <input
+                  type="text"
+                  id="name"
+                  class="form-control"
+                  value="Usuário"
+                />
+              </div>
+              <div class="form-group">
+                <label for="email">E-mail</label>
+                <input
+                  type="email"
+                  id="email"
+                  class="form-control"
+                  value="usuario@exemplo.com"
+                />
+              </div>
+              <button class="btn btn-primary">
+                <i class="fas fa-save"></i> Salvar Alterações
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vanillajs-datepicker@1.2.0/dist/js/datepicker-full.min.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
